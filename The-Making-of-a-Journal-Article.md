@@ -1,11 +1,11 @@
-##The making of a Journal Article
+# The making of a Journal Article
 
 This is a really useful guide and I won’t duplicate this here (much):
 https://github.com/projecthydra/sufia/wiki/Customizing-Metadata
 
 When it comes to .rb files, in simple terms, to change anything in the local application, copy the file you want to change from hyrax and make changes. Copy as little as possible, and use inheritance ( This < That) or mixins (include That) where appropriate.
 
-##Generating a new work
+## Generating a new work
 
 First generate the model where MyModel is the name of the model we are creating:
 
@@ -55,7 +55,7 @@ WorkBehavior adds various things, including some required metadata:
 
 Some additional metadata is added by BasicMetadata. This can be removed if we don't want these properties.
 
-##Metadata modelling
+## Metadata modelling
 
 There is actually quite a lot to think about, for example:
 * What objects are being described?
@@ -80,7 +80,7 @@ Number 2 makes the properties re-usable across different models in this applicat
 Or,
 3. A third option is to create a separate gem for models and concerns etc. * this would make the models and concerns re-usable by other rails applications. I’ve been doing that in a fork of dlibhydra. This is separately documented (and needs more documentation).
 
-###Using dlibhydra with generated model
+## # Using dlibhydra with generated model
 
 Change the model to inherit from Dlibhydra’s JournalArticle
 
@@ -103,7 +103,7 @@ def self.indexer
   JournalArticleIndexer
 end
 ```
-### Customizing
+## # Customizing
 
 As per the customizing metadata guide, there are various steps to getting the new fields to show up in the form, search results and show page.
 
@@ -116,7 +116,7 @@ As per the customizing metadata guide, there are various steps to getting the ne
 * app/controllers/catalog_controller.rb – solr behaviour
 * config/locales/ * for labels (hyrax.*.yml for general lables, journal_article.*.yml for those specific to journal articles)
 
-##Authorities
+## Authorities
 
 Controlled lists of terms can be supported with the questioning_authority (qa) gem. There are three ‘out of the box’ types of authorities, and one that I’ve invented:
 
@@ -138,7 +138,7 @@ Controlled lists of terms can be supported with the questioning_authority (qa) g
     * I have done this using repository objects and solr as the query endpoint
     * creators, projects and departments use this approach (hence the field names ending with _resource_ids – that’s my own convention as these fields are HABM relations to other resources in the repo)
 
-##Autocomplete
+## Autocomplete
 
 Building on qa there is existing autocomplete implementation in hyrax: https://github.com/projecthydra-labs/hyrax/blob/master/app/assets/javascripts/hyrax/ (see autocomplete.es6, and files in /autocomplete)
 
@@ -165,13 +165,13 @@ See
 This uses the JQuery UI Autocomplete (https://jqueryui.com/autocomplete/). 
 Note that it’s possible to supply both a value (to be inserted into the field) and a label (to be displayed in the field for selection) … this is in place for FAST so that USE references will all default to the same underlying ‘label’. Similarly, fundref includes more info to help with disambiguation in the ‘label’ that is in the ‘value’ that gets stored. 
 
-##Views - New/Edit Forms
+## Views - New/Edit Forms
 
 These are based on simple forms and hydra_editor
 * https://github.com/plataformatec/simple_form
 * https://github.com/projecthydra/hydra-editor 
 
-##Renderers
+## Renderers
 
 Useful if you want to alter the display of a field. 
 If you want to altered data to be searchable, this is better done at the solr level.
@@ -179,10 +179,10 @@ Helpers
 
 Use for re-usable bit of code.
 
-##Order
+## Order
 where it matters (form.rb, catalog_controller … and where it doesn't (everywhere else) – but good to try and be consistent. I’ve tried to do alphabetical where it doesn’t matter.
 
-##Actors
+## Actors
 
 Items go through a chain of ‘actors’ before being saved. The generator creates a model_specific actor, so any work that needs to happen between form submission and objects being saved in fedora can happen here. For example, I’ve done a lot of work on creators, to process the input to the creator field and figure out where it’s:
 * A person we already have in Fedora
@@ -195,11 +195,11 @@ It’s possible to define new actors. In order to do that, you need to edit the 
 
 One issue I faced was that I was trying to create ‘person’ objects in the Actor and they wouldn’t save. I realised that there is no need to save them, this will happen auto-magically.
 
-##Workflows and Admin Sets
+## Workflows and Admin Sets
 Workflows can be configured: https://github.com/projecthydra/sufia/wiki/Mediated-Deposit-Workflow
 Admin Sets can link to a workflow.
 
-##List of all of the edited and new files
+## List of all of the edited and new files
 
 ```
 app/
