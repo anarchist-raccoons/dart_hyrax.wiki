@@ -3,7 +3,7 @@
 This is a really useful guide and I won’t duplicate this here (much):
 https://github.com/projecthydra/sufia/wiki/Customizing-Metadata
 
-When it comes to .rb files, in simple terms, to change anything in the local application, copy the file you want to change from hyrax and make changes. Copy as little as possible, and use inheritance ( This < That) or mixins (include That) where appropriate.
+For local extensions to Hyrax, copy as little as possible, and use inheritance ( This < That) or mixins (include That) where appropriate.
 
 ## Generating a new work
 
