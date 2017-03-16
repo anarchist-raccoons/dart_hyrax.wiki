@@ -70,17 +70,17 @@ I have documented this for Journal Article in the following document:
 * Journal Article Data Model: https://docs.google.com/document/d/1ddfN96a8lsy8mM-BLcJ-Cj7TOnnwI0gDBwCOUmmewgU/edit
 
 To add different properties, either:
-1.	Specify the properties in the my_model.rb file, or 
-2.	Create one or more concerns in app/models/concerns containing the properties and then include these in the model
+1. Specify the properties in the my_model.rb file, or 
+2. Create one or more concerns in app/models/concerns containing the properties and then include these in the model
+3. Create a separate gem for models and concerns etc. 
 
 Number 1 is fine if this property will only ever be used by this model in this application. 
 
 Number 2 makes the properties re-usable across different models in this application. 
 
-Or,
-3. A third option is to create a separate gem for models and concerns etc. * this would make the models and concerns re-usable by other rails applications. I’ve been doing that in a fork of dlibhydra. This is separately documented (and needs more documentation).
+Number 3 makes the properties re-usable across different applications; see [Dlibhydra Wiki](https://github.com/geekscruff/dlibhydra/wiki)
 
-## # Using dlibhydra with generated model
+### Using dlibhydra with generated model
 
 Change the model to inherit from Dlibhydra’s JournalArticle
 
@@ -103,18 +103,18 @@ def self.indexer
   JournalArticleIndexer
 end
 ```
-## # Customizing
+### Customizing
 
 As per the customizing metadata guide, there are various steps to getting the new fields to show up in the form, search results and show page.
 
-* app/views/hyrax/base/ * anything that ALL models will use
-* app/views/hyrax/journal_articles/ * anything specific to this model
-* app/renderers/ * for changing the display of specific fields
-* app/views/records/edit_fields/ * for changing how individual fields work in the edit form
+* app/views/hyrax/base/ - anything that ALL models will use
+* app/views/hyrax/journal_articles/ - anything specific to this model
+* app/renderers/ - for changing the display of specific fields
+* app/views/records/edit_fields/ - for changing how individual fields work in the edit form
 * app/presenters/hyrax/journal_article_presenter.rb
 * app/models/solr_document.rb
 * app/controllers/catalog_controller.rb – solr behaviour
-* config/locales/ * for labels (hyrax.*.yml for general lables, journal_article.*.yml for those specific to journal articles)
+* config/locales/ - for labels (hyrax.*.yml for general lables, journal_article.*.yml for those specific to journal articles)
 
 ## Authorities
 
