@@ -78,14 +78,14 @@ Number 1 is fine if this property will only ever be used by this model in this a
 
 Number 2 makes the properties re-usable across different models in this application. 
 
-Number 3 makes the properties re-usable across different applications; see [Dlibhydra Wiki](https://github.com/geekscruff/dlibhydra/wiki)
+Number 3 makes the properties re-usable across different applications; see [DogBiscuits Wiki](https://github.com/geekscruff/DogBiscuits/wiki)
 
-### Using dlibhydra with generated model
+### Using DogBiscuits with generated model
 
-Change the model to inherit from Dlibhydra’s JournalArticle
+Change the model to inherit from DogBiscuits’s JournalArticle
 
 ```
-JournalArticle < ::Dlibhydra::JournalArticle
+JournalArticle < ::DogBiscuits::JournalArticle
 ```
 
 Comment out BasicMetadata
@@ -94,7 +94,7 @@ If there is custom indexing, add
 
 ```
 class JournalArticleIndexer < Hyrax::WorkIndexer
-  include Dlibhydra::IndexesJournalArticle
+  include DogBiscuits::IndexesJournalArticle
 end
 ```
 and
@@ -214,15 +214,15 @@ app/
   models/solr_document.rb
   presenters – model-specific file (not generated)
   renderers – if needed
-  services – if needed (dlibhydra generator)
+  services – if needed (DogBiscuits generator)
   views/hyrax/_attribute_rows.html.erb
   views/hyrax/ – model-specific file (generated)
   records/edit_fields – if needed
 
 config
-  dlibhydra.yml  (dlibhydra generator and rake tasks)
-  initializers/dlibhydra.rb (dlibhydra generator)
-  initializers/qa_local.rb (dlibhydra generator)
+  DogBiscuits.yml  (DogBiscuits generator and rake tasks)
+  initializers/DogBiscuits.rb (DogBiscuits generator)
+  initializers/qa_local.rb (DogBiscuits generator)
   locales/hyrax.*.yml – if needed
   locales/ – model-specific files (generated)
 
